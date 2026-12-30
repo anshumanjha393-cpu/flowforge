@@ -73,7 +73,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(res.data.user);
         localStorage.setItem(AUTH_KEY, res.data.token);
         localStorage.setItem(USER_KEY, JSON.stringify(res.data.user));
-        navigate("/dashboard", { replace: true });
+        if (["/", "/login", "/register"].includes(window.location.pathname)) {
+          navigate("/dashboard", { replace: true });
+        }
       })
       .catch(() => { if (active) logout(); })
       .finally(() => { if (active) setLoading(false); });

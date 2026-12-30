@@ -225,7 +225,7 @@ export default function Kanban({ searchQuery = "" }: { searchQuery?: string }) {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Filter */}
           <div className="relative">
             <button
@@ -250,7 +250,7 @@ export default function Kanban({ searchQuery = "" }: { searchQuery?: string }) {
             {showFilters && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowFilters(false)} />
-                <div className="absolute right-0 z-20 mt-2 w-56 rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-xl dark:border-[#2a2c38] dark:bg-[#15171f]">
+                <div className="absolute left-0 z-20 mt-2 w-56 rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-xl sm:left-auto sm:right-0 dark:border-[#2a2c38] dark:bg-[#15171f]">
                   <div className="mb-3">
                     <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[#757684] dark:text-[#a8aab8]">Priority</label>
                     <div className="flex flex-wrap gap-1.5">
@@ -298,7 +298,7 @@ export default function Kanban({ searchQuery = "" }: { searchQuery?: string }) {
       {/* Kanban Board */}
       {loading ? <KanbanSkeleton /> : (
         <DragDropContext onDragEnd={onDragEnd}>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {COLUMNS.map((column) => {
               const columnTasks = filteredTasks.filter((t) => t.status === column.id);
               return (
@@ -349,14 +349,14 @@ export default function Kanban({ searchQuery = "" }: { searchQuery?: string }) {
                                         <button
                                           onClick={(e) => { e.stopPropagation(); updateStatus(task.id, "DONE"); }}
                                           title="Mark as done"
-                                          className="rounded p-1 text-emerald-500 opacity-0 transition-opacity hover:bg-emerald-50 group-hover:opacity-100 dark:hover:bg-emerald-500/10"
+                                          className="rounded p-1 text-emerald-500 opacity-100 transition-opacity hover:bg-emerald-50 md:opacity-0 md:group-hover:opacity-100 dark:hover:bg-emerald-500/10"
                                         >
                                           <svg viewBox="0 0 24 24" fill="none" className="h-3 w-3"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                                         </button>
                                       )}
                                       <button
                                         onClick={(e) => { e.stopPropagation(); deleteTask(task.id); }}
-                                        className="rounded p-1 text-rose-500 opacity-0 transition-opacity hover:bg-rose-50 group-hover:opacity-100 dark:hover:bg-rose-500/10"
+                                        className="rounded p-1 text-rose-500 opacity-100 transition-opacity hover:bg-rose-50 md:opacity-0 md:group-hover:opacity-100 dark:hover:bg-rose-500/10"
                                       >
                                         <svg viewBox="0 0 24 24" fill="none" className="h-3 w-3"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
                                       </button>
@@ -422,7 +422,7 @@ export default function Kanban({ searchQuery = "" }: { searchQuery?: string }) {
                 <input type="text" value={newTaskTitle} onChange={(e) => setNewTaskTitle(e.target.value)} placeholder="e.g. Implement user authentication flow" className="w-full rounded-lg border border-[#e4e6eb] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#00288e] focus:ring-2 focus:ring-[#00288e]/10 dark:border-[#2a2c38] dark:bg-[#0f1117]" required />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold">Priority</label>
                   <select value={newTaskPriority} onChange={(e) => setNewTaskPriority(e.target.value as Priority)} className="w-full rounded-lg border border-[#e4e6eb] bg-white px-3 py-2.5 text-sm outline-none dark:border-[#2a2c38] dark:bg-[#0f1117]">

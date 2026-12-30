@@ -157,7 +157,7 @@ export default function Dashboard({ searchQuery = "" }: DashboardProps) {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex rounded-lg bg-white p-0.5 shadow-xs dark:bg-[#15171f] border border-[#e2e8f0] dark:border-[#2a2c38]">
                 {(["overview", "analytics"] as const).map((tab) => (
                   <button key={tab} onClick={() => setActiveTab(tab)} className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${activeTab === tab ? "bg-[#00288e] text-white dark:bg-[#3b52d9]" : "text-[#757684] hover:text-[#1a1b22] dark:text-[#a8aab8]"}`}>
@@ -220,7 +220,7 @@ export default function Dashboard({ searchQuery = "" }: DashboardProps) {
               </div>
 
               {/* Productivity Banner */}
-              <div className="flex flex-col justify-between rounded-2xl bg-[#00288e] p-6 text-white shadow-xs md:flex-row md:items-center dark:bg-[#1e40af]">
+              <div className="flex flex-col justify-between rounded-2xl bg-[#00288e] p-5 text-white shadow-xs sm:p-6 md:flex-row md:items-center dark:bg-[#1e40af]">
                 <div className="max-w-xl">
                   <h3 className="font-display text-lg font-bold">Productivity Overview</h3>
                   <p className="mt-1 text-sm text-white/80">Your team completed {completionRate}% of all tasks. Keep up the great work!</p>
@@ -255,8 +255,8 @@ export default function Dashboard({ searchQuery = "" }: DashboardProps) {
                       </div>
                     ))}
                     {showAddTask ? (
-                      <form onSubmit={handleAddTaskInline} className="mt-2 flex items-center gap-2">
-                        <input type="text" value={newTaskTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="Add task title..." className="flex-1 rounded-lg border border-[#e4e6eb] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#00288e] dark:border-[#2a2c38] dark:bg-[#0f1117]" required autoFocus />
+                      <form onSubmit={handleAddTaskInline} className="mt-2 flex flex-wrap items-center gap-2">
+                        <input type="text" value={newTaskTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="Add task title..." className="min-w-[160px] flex-1 rounded-lg border border-[#e4e6eb] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#00288e] dark:border-[#2a2c38] dark:bg-[#0f1117]" required autoFocus />
                         <button type="submit" className="rounded-lg bg-[#00288e] px-3 py-1.5 text-xs font-semibold text-white dark:bg-[#3b52d9]">Add</button>
                         <button type="button" onClick={() => setShowAddTask(false)} className="rounded-lg border border-[#e4e6eb] px-3 py-1.5 text-xs font-semibold dark:border-[#2a2c38]">Cancel</button>
                       </form>

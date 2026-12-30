@@ -156,8 +156,8 @@ export default function Project() {
         {/* Project Detail */}
         <div className="lg:col-span-2">
           {selectedProject ? (
-            <div className="rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-xs dark:border-[#2a2c38] dark:bg-[#15171f]">
-              <div className="mb-6 flex items-start justify-between">
+            <div className="rounded-2xl border border-[#e2e8f0] bg-white p-4 shadow-xs sm:p-6 dark:border-[#2a2c38] dark:bg-[#15171f]">
+              <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row">
                 <div>
                   <h2 className="font-display text-xl font-bold text-[#1a1b22] dark:text-white">
                     {selectedProject.name}
@@ -181,7 +181,7 @@ export default function Project() {
 
               {/* Stats Grid */}
               {taskStats && (
-                <div className="mb-6 grid grid-cols-4 gap-3">
+                <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3 text-center dark:border-[#2a2c38] dark:bg-[#0b0d12]">
                     <p className="text-2xl font-bold text-[#1a1b22] dark:text-white">
                       {taskStats.total}
@@ -219,7 +219,7 @@ export default function Project() {
                 {selectedProject.tasks.map((task) => (
                   <div
                     key={task.id}
-                    className="flex items-center justify-between rounded-lg border border-[#f1f5f9] p-3 hover:bg-[#f8fafc] dark:border-[#2a2c38] dark:hover:bg-[#1e202b]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#f1f5f9] p-3 hover:bg-[#f8fafc] dark:border-[#2a2c38] dark:hover:bg-[#1e202b]"
                   >
                     <div className="flex items-center gap-3">
                       <div

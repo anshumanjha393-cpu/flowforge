@@ -98,7 +98,7 @@ export default function Workspaces() {
           ))}
         </div>
       ) : workspaces.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#e2e8f0] bg-white py-16 dark:border-[#2a2c38] dark:bg-[#15171f]">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#e2e8f0] bg-white px-4 py-12 text-center dark:border-[#2a2c38] dark:bg-[#15171f] sm:py-16">
           <svg viewBox="0 0 24 24" fill="none" className="mb-3 h-12 w-12 text-[#757684]">
             <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="2" />
             <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="2" />
@@ -213,7 +213,7 @@ export default function Workspaces() {
                 />
               </div>
 
-              <div className="mt-5 flex justify-end gap-3.5">
+              <div className="mt-5 flex flex-wrap justify-end gap-2 sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}

@@ -125,7 +125,7 @@ export default function NotificationsDropdown() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-xl dark:border-[#2a2c38] dark:bg-[#15171f]">
+          <div className="fixed left-3 right-3 top-[68px] z-50 w-auto overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 dark:border-[#2a2c38] dark:bg-[#15171f]">
             <div className="flex items-center justify-between border-b border-[#e2e8f0] px-4 py-3 dark:border-[#2a2c38]">
               <h3 className="text-sm font-bold text-[#1a1b22] dark:text-white">Notifications</h3>
               {unreadCount > 0 && (

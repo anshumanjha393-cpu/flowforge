@@ -31,14 +31,20 @@ export default function ForgotPassword({ onBackToLogin }: ForgotPasswordProps) {
 
   return (
     <div className="flex min-h-screen flex-col justify-between bg-[#f5f6fa] text-[#1a1b22] dark:bg-[#0b0d12] dark:text-[#f1f0fa]">
-      <header className="px-8 py-6">
-        <p className="font-display text-xl font-bold tracking-tight text-[#00288e] dark:text-[#b8c4ff]">
+      <header className="flex items-center justify-between px-4 py-5 sm:px-8 sm:py-6">
+        <Link to="/" className="font-display text-xl font-bold tracking-tight text-[#00288e] dark:text-[#b8c4ff]">
           FlowForge
-        </p>
+        </Link>
+        <Link
+          to="/demo"
+          className="rounded-lg border border-[#e4e6eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#00288e] transition-colors hover:bg-[#dde1ff]/40 dark:border-[#2a2c38] dark:bg-[#15171f] dark:text-[#b8c4ff] dark:hover:bg-[#1e202b]"
+        >
+          Try Live Demo
+        </Link>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-8">
-        <div className="w-full max-w-[440px] rounded-xl border border-[#e4e6eb] bg-white p-8 shadow-sm dark:border-[#2a2c38] dark:bg-[#15171f]">
+      <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-8">
+        <div className="w-full max-w-[440px] rounded-xl border border-[#e4e6eb] bg-white p-6 shadow-sm sm:p-8 dark:border-[#2a2c38] dark:bg-[#15171f]">
           <div className="mb-6 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#dde1ff] dark:bg-[#1e40af]">
               <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7 text-[#00288e] dark:text-[#b8c4ff]">
@@ -114,7 +120,7 @@ export default function ForgotPassword({ onBackToLogin }: ForgotPasswordProps) {
         </div>
       </main>
 
-      <footer className="flex flex-col items-center justify-between gap-2 border-t border-[#e4e6eb] px-8 py-6 text-xs text-[#757684] sm:flex-row dark:border-[#2a2c38] dark:text-[#a8aab8]">
+      <footer className="flex flex-col items-center justify-between gap-2 border-t border-[#e4e6eb] px-4 py-5 text-xs text-[#757684] sm:flex-row sm:px-8 sm:py-6 dark:border-[#2a2c38] dark:text-[#a8aab8]">
         <div className="flex gap-4">
           <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
           <Link to="/terms" className="hover:underline">Terms of Service</Link>

@@ -69,8 +69,8 @@ export default function BoardSharePublic() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0f1117]">
-      <header className="border-b border-[#e2e8f0] bg-white px-6 py-4 dark:border-[#2a2c38] dark:bg-[#15171f]">
-        <div className="mx-auto flex max-w-4xl items-center justify-between">
+      <header className="border-b border-[#e2e8f0] bg-white px-4 py-4 sm:px-6 dark:border-[#2a2c38] dark:bg-[#15171f]">
+        <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h1 className="font-display text-xl font-bold text-[#1a1b22] dark:text-white">{project.name}</h1>
             {project.description && (
@@ -83,7 +83,7 @@ export default function BoardSharePublic() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-6 py-6">
+      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
         {project.tasks.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#e2e8f0] bg-white p-12 text-center dark:border-[#2a2c38] dark:bg-[#15171f]">
             <p className="text-sm text-[#757684] dark:text-[#a8aab8]">No tasks in this project</p>
@@ -93,7 +93,7 @@ export default function BoardSharePublic() {
             {project.tasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 transition-colors hover:bg-[#f8fafc] dark:border-[#2a2c38] dark:bg-[#15171f] dark:hover:bg-[#1a1c26]"
+                className="flex flex-col items-start justify-between gap-2 rounded-xl border border-[#e2e8f0] bg-white px-4 py-3 transition-colors hover:bg-[#f8fafc] sm:flex-row sm:items-center dark:border-[#2a2c38] dark:bg-[#15171f] dark:hover:bg-[#1a1c26]"
               >
                 <div className="flex items-center gap-3">
                   <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${statusColor(task.status)}`}>

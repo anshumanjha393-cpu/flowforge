@@ -442,9 +442,9 @@ export default function TeamMembers({ searchQuery = "" }: { searchQuery?: string
               </div>
 
               <div className="space-y-3.5 border-t border-[#e2e8f0] pt-4 text-xs dark:border-[#2a2c38]">
-                <div className="flex justify-between">
-                  <span className="font-bold text-[#757684]">Email Address</span>
-                  <span className="font-semibold">{detail.email}</span>
+                <div className="flex justify-between gap-3">
+                  <span className="shrink-0 font-bold text-[#757684]">Email Address</span>
+                  <span className="truncate font-semibold">{detail.email}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="font-bold text-[#757684]">Joined</span>
@@ -461,7 +461,7 @@ export default function TeamMembers({ searchQuery = "" }: { searchQuery?: string
               {isAdmin && detail.id !== user?.id && (
                 <div className="border-t border-[#e2e8f0] pt-4 dark:border-[#2a2c38]">
                   <p className="mb-2 text-xs font-bold text-[#757684]">Change Role</p>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {(["ADMIN", "MANAGER", "MEMBER"] as Role[]).map((r) => (
                       <button
                         key={r}

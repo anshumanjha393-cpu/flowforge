@@ -82,7 +82,7 @@ export default function HelpSupportModal({ isOpen, onClose }: HelpSupportModalPr
       <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="relative z-10 w-full max-w-lg rounded-xl border border-[#e4e6eb] bg-white p-6 shadow-2xl transition-all dark:border-[#2a2c38] dark:bg-[#15171f]">
+      <div className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e4e6eb] bg-white p-5 shadow-2xl transition-all sm:p-6 dark:border-[#2a2c38] dark:bg-[#15171f]">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#e4e6eb] pb-4 dark:border-[#2a2c38]">
@@ -161,8 +161,8 @@ export default function HelpSupportModal({ isOpen, onClose }: HelpSupportModalPr
             </form>
           ) : (
             <form onSubmit={handleBugSubmit} className="space-y-4">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="sm:col-span-2">
                   <label htmlFor="bug-title" className="mb-1.5 block text-xs font-semibold text-[#1a1b22] dark:text-[#f1f0fa]">Bug Title</label>
                   <input
                     id="bug-title"
